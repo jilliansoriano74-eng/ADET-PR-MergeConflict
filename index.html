@@ -1,0 +1,591 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jillian | Personal Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream: #fff8f2;
+    --pink: #f4d9e3;
+    --rose: #c77d99;
+    --berry: #913d60;
+    --dark: #542b40;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    border-bottom: 1px solid var(--rose);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 32px;
+    color: var(--berry);
+}
+
+nav ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+nav a {
+    color: var(--dark);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+nav a:hover {
+    color: var(--rose);
+}
+
+.hero {
+    min-height: 78vh;
+    padding: 70px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    background-image: radial-gradient(
+        #eac4d3 1px, transparent 1px
+    );
+    background-size: 28px 28px;
+}
+
+.hero-text {
+    flex: 1.5;
+}
+
+.edition {
+    display: inline-block;
+    border: 1px solid var(--berry);
+    border-radius: 30px;
+    padding: 8px 18px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    background: var(--cream);
+}
+
+.greeting {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--berry);
+    font-size: clamp(35px, 5vw, 65px);
+    margin-top: 25px;
+}
+
+h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(65px, 10vw, 140px);
+    line-height: 0.95;
+    letter-spacing: -6px;
+    margin-bottom: 25px;
+}
+
+.subtitle {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--berry);
+    margin-bottom: 15px;
+}
+
+.intro {
+    max-width: 550px;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.button {
+    display: inline-block;
+    padding: 13px 25px;
+    border: 1px solid var(--berry);
+    border-radius: 30px;
+    text-decoration: none;
+    color: var(--berry);
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.button.primary {
+    background: var(--berry);
+    color: white;
+}
+
+.button:hover {
+    background: var(--dark);
+    color: white;
+    transform: translateY(-4px);
+}
+
+.photo-area {
+    flex: 1;
+    position: relative;
+    max-width: 340px;
+}
+
+.polaroid {
+    background: white;
+    padding: 15px 15px 40px;
+    box-shadow: 12px 15px 0 var(--pink);
+    transform: rotate(5deg);
+    border: 1px solid #e7c4d1;
+    transition: 0.4s;
+}
+
+.polaroid:hover {
+    transform: rotate(0deg);
+}
+
+.photo {
+    height: 340px;
+    background: var(--pink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-placeholder {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 26px;
+    color: var(--berry);
+}
+
+.photo-caption {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    margin-top: 18px;
+}
+
+.sparkle {
+    position: absolute;
+    font-size: 65px;
+    color: var(--berry);
+    z-index: 2;
+}
+
+.sparkle.one {
+    top: -35px;
+    right: -25px;
+}
+
+.sparkle.two {
+    bottom: -30px;
+    left: -25px;
+}
+
+.ribbon {
+    background: var(--berry);
+    color: var(--cream);
+    padding: 16px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+section.content {
+    padding: 80px 8%;
+}
+
+.section-label {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--berry);
+    font-weight: 700;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-style: italic;
+    margin: 10px 0 30px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+}
+
+.about-grid p {
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.details {
+    background: var(--pink);
+    padding: 30px;
+    border: 1px solid var(--rose);
+    border-radius: 120px 120px 15px 15px;
+}
+
+.details h3 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 27px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.details p {
+    border-bottom: 1px solid var(--rose);
+    padding-bottom: 10px;
+    font-size: 14px;
+}
+
+#projects {
+    background: var(--pink);
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.project {
+    background: var(--cream);
+    border: 1px solid var(--rose);
+    padding: 30px;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.project:hover {
+    transform: translateY(-8px);
+    box-shadow: 6px 8px 0 var(--rose);
+}
+
+.project-number {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 45px;
+    color: var(--rose);
+}
+
+.project h3 {
+    font-size: 24px;
+    margin: 15px 0;
+}
+
+.project p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.tag {
+    display: inline-block;
+    margin-top: 20px;
+    border: 1px solid var(--berry);
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 11px;
+    color: var(--berry);
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.skill {
+    padding: 15px 25px;
+    background: var(--pink);
+    border: 1px solid var(--rose);
+    border-radius: 30px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.skill:hover {
+    background: var(--berry);
+    color: white;
+}
+
+footer {
+    background: var(--dark);
+    color: var(--cream);
+    padding: 45px 8%;
+    text-align: center;
+}
+
+footer h2 {
+    margin-bottom: 15px;
+}
+
+footer a {
+    color: var(--pink);
+    text-decoration: none;
+}
+
+footer p {
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+@media (max-width: 800px) {
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        padding: 50px 8%;
+    }
+
+    h1 {
+        letter-spacing: -3px;
+    }
+
+    .photo-area {
+        width: 85%;
+    }
+
+    .about-grid,
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Jillian.</div>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+    </ul>
+</nav>
+
+<header class="hero" id="home">
+
+    <div class="hero-text">
+
+        <span class="edition">THE PERSONAL EDITION — VOL. 01</span>
+
+        <div class="greeting">Hi there, I'm</div>
+
+        <h1>JILLIAN<span style="color:#c77d99;">.</span></h1>
+
+        <p class="subtitle">Computer Science Student</p>
+
+        <p class="intro">
+            I'm a Computer Science student at the Polytechnic
+            University of the Philippines. Between university,
+            work, and everything in between, I'm still figuring
+            out what I want to create and where I want to go
+            in the world of technology.
+        </p>
+
+        <div class="buttons">
+            <a class="button primary" href="#about">
+                Get to know me ♡
+            </a>
+            <a class="button" href="#projects">
+                My projects ↗
+            </a>
+        </div>
+
+    </div>
+
+    <div class="photo-area">
+
+        <span class="sparkle one">✦</span>
+
+        <div class="polaroid">
+            <div class="photo">
+                <img src="profile.jpg" alt="Jillian"
+                onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+                <span class="photo-placeholder" style="display:none;">
+                    Photo coming soon
+                </span>
+            </div>
+
+            <div class="photo-caption">
+                Jillian, in her own little world.
+            </div>
+        </div>
+
+        <span class="sparkle two">♡</span>
+
+    </div>
+
+</header>
+
+<div class="ribbon">
+    ✦ COMPUTER SCIENCE &nbsp; ♡ &nbsp;
+    DESIGN &nbsp; ♡ &nbsp;
+    DEVELOPMENT &nbsp; ✦
+</div>
+
+<section class="content" id="about">
+
+    <div class="section-label">01 / THE INTRODUCTION</div>
+
+    <h2>A little about me.</h2>
+
+    <div class="about-grid">
+
+        <div>
+            <p>
+                Hi! I'm Jillian Ashley Soriano, currently
+                pursuing a degree in Computer Science at PUP.
+            </p>
+
+            <p>
+                Being a working student has taught me a lot
+                about managing my time, adapting to different
+                situations, and staying committed to the
+                things I want to accomplish.
+            </p>
+
+            <p>
+                I'm interested in developing applications
+                that address everyday problems. I also enjoy
+                exploring the creative side of technology,
+                especially when it comes to designing websites
+                and planning application concepts.
+            </p>
+        </div>
+
+        <div class="details">
+            <h3>My little profile ♡</h3>
+            <p><strong>Name:</strong> Jillian Ashley Soriano</p>
+            <p><strong>Program:</strong> BS Computer Science</p>
+            <p><strong>University:</strong> PUP</p>
+            <p><strong>Interests:</strong> Technology and Design</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="content" id="projects">
+
+    <div class="section-label">02 / THE PROJECT COLLECTION</div>
+
+    <h2>Things I've worked on.</h2>
+
+    <div class="project-grid">
+
+        <article class="project">
+            <div class="project-number">01.</div>
+            <h3>Hapag-Share</h3>
+            <p>
+                A proposed campus-based platform that connects
+                students with vendors offering discounted
+                surplus meals.
+            </p>
+            <span class="tag">Application Proposal</span>
+        </article>
+
+        <article class="project">
+            <div class="project-number">02.</div>
+            <h3>Para Po!</h3>
+            <p>
+                A commuter navigation concept designed to help
+                passengers understand jeepney signages and
+                identify suitable routes.
+            </p>
+            <span class="tag">Application Concept</span>
+        </article>
+
+        <article class="project">
+            <div class="project-number">03.</div>
+            <h3>Student Database</h3>
+            <p>
+                An academic database project involving
+                relational tables, SQL transactions, and
+                student information management.
+            </p>
+            <span class="tag">Database Project</span>
+        </article>
+
+    </div>
+
+</section>
+
+<section class="content" id="skills">
+
+    <div class="section-label">03 / MY TOOLKIT</div>
+
+    <h2>What I'm learning.</h2>
+
+    <div class="skills">
+        <span class="skill">C</span>
+        <span class="skill">C++</span>
+        <span class="skill">Java</span>
+        <span class="skill">HTML</span>
+        <span class="skill">CSS</span>
+        <span class="skill">SQL</span>
+        <span class="skill">Git & GitHub</span>
+        <span class="skill">Data Structures</span>
+    </div>
+
+</section>
+
+<footer>
+    <h2>That's me, for now. ♡</h2>
+
+    <a href="https://github.com/jilliansoriano74-eng">
+        Find me on GitHub ↗
+    </a>
+
+    <p>© 2026 Jillian Ashley Soriano | Personal Portfolio</p>
+</footer>
+
+</body>
+</html>
